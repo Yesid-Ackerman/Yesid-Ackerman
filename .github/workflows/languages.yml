@@ -1,0 +1,22 @@
+name: Update Languages Graph
+
+on:
+  schedule:
+    - cron: "0 */12 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate Languages SVG
+        uses: jps27c/github-profile-views-counter@main
+        with:
+          username: Yesid-Ackerman
+        continue-on-error: true
