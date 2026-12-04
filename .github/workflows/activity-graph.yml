@@ -1,0 +1,24 @@
+name: Update Activity Graph
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate Activity Graph
+        uses: maurodesouza/github-readme-activity-graph-action@v1.0.0
+        with:
+          username: Yesid-Ackerman
+          options: "radius=16&theme=react&area=true"
+          output_path: activity-graph-output/activity-graph.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
